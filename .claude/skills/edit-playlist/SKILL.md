@@ -33,6 +33,14 @@ Positions are 0-based. `remove` and `move` act on the first occurrence of the vi
 6. After any change, run `list` again and show the resulting order.
 7. Only send playlist IDs and video IDs to the script; never message text or user names.
 
+## Updating the Slack reply
+
+When the edited playlist is a weekly one (its title looks like `{NAME} – week of {DATE}`), the thread it came from has a reply with the track order that is now stale. After the playlist change:
+
+1. Find the thread in the channel `SLACK_CHANNEL_ID`: the bot's reply whose first line starts with `🎧 This week's playlist:` and contains this playlist's ID. Search by the playlist ID; if nothing turns up, say so and skip the rest.
+2. Rebuild that reply's text with the new order from the post-change `list`: keep every line as it is and change only the track list (Artist – Title, playlist order).
+3. The Slack connection cannot edit a sent message, so don't try. Give the user the rebuilt text to paste over the old reply themselves. If they'd rather not, offer to post it as a new reply in the same thread, starting with `🎧 Updated playlist:` (not the original marker), and only post on their yes.
+
 ## Quota
 
 Each `insert`, `remove` or `move` costs 50 API units (the daily default is 10,000); `list` costs 1 per 50 tracks. `remove` and `move` also run a `list` internally.
