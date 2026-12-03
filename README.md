@@ -16,6 +16,9 @@ Everything runs as [Claude Code routines](https://claude.ai/code/routines) in An
   SKILL.md       # the skill: open and collect modes
   youtube.mjs    # YouTube Data API client (info, find, create, add, publish)
   lastfm.mjs     # Last.fm tag lookup (optional)
+.claude/skills/edit-playlist/
+  SKILL.md       # the skill: list, insert, remove, move on an existing playlist
+  playlist.mjs   # YouTube Data API client for playlist edits
 scripts/
   get-refresh-token.mjs   # one-off: mints the YouTube refresh token
 index.md, PRIVACY.md      # homepage and privacy policy for the Google consent screen
